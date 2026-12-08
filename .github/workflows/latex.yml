@@ -1,0 +1,46 @@
+name: Build LaTeX Document
+on:
+  push:
+    # Only branch pushes; with a branches filter alone, tag pushes don't trigger the workflow.
+    branches: ['**']
+    paths-ignore:
+      - '**/README.md'
+      - '**/LICENSE'
+      - '**/.gitignore'
+      - '**/.gitattributes'
+      - '**/Makefile'
+      - 'Assets/**'
+  pull_request:
+    paths-ignore:
+      - '**/README.md'
+      - '**/LICENSE'
+      - '**/.gitignore'
+      - '**/.gitattributes'
+      - '**/Makefile'
+      - 'Assets/**'
+  # Manual run from the Actions tab ("Run workflow").
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Git Repository
+        uses: actions/checkout@v7
+      - name: LaTeX Document Compilation
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ULOMain.tex
+          latexmk_use_lualatex: true
+          latexmk_shell_escape: true
+          extra_fonts: |
+            ./Configurations/Fonts/*.ttf
+            ./Configurations/Fonts/*.otf
+      - name: Upload compiled PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: ULOMain-pdf
+          path: ULOMain.pdf
+          if-no-files-found: error
+          retention-days: 90
