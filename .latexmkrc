@@ -37,6 +37,10 @@ $show_time = 1;
 # Write all auxiliary files in a separate directory
 $aux_dir = '.aux';
 
+# MiKTeX writes the auxiliary files with -aux-directory. minted v3 then needs
+# TEXMF_OUTPUT_DIRECTORY to find them (see the minted documentation).
+$ENV{'TEXMF_OUTPUT_DIRECTORY'} = $aux_dir if $^O eq 'MSWin32';
+
 add_cus_dep('glo', 'gls', 0, 'run_makeglossaries');
 add_cus_dep('acn', 'acr', 0, 'run_makeglossaries');
 

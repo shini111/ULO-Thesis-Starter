@@ -1,3 +1,22 @@
 {
-    "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)"
+    // Build with latexmk, which reads .latexmkrc (LuaLaTeX, --shell-escape, Biber, glossaries).
+    // The recipe and tool are defined here so that recipes in your own VS Code settings do not override them.
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (latexmkrc)",
+            "tools": ["latexmk_rc"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk_rc",
+            "command": "latexmk",
+            "args": ["%DOC%"],
+            "env": {}
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "first",
+    // ULOMain.tex has a "% !TEX program = lualatex" line (for Prism). Without this,
+    // LaTeX Workshop follows that line and runs lualatex directly, without --shell-escape.
+    "latex-workshop.latex.build.forceRecipeUsage": true
 }
