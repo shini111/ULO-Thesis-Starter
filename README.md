@@ -10,6 +10,7 @@ Changes from the original template, so you know what is different:
 - The template's own guide and LaTeX tutorial were moved to `Chapters/Guide/`. They are not built by default (see `ULOMain.tex`).
 - The degree in `Metadata/Metadata.tex` is set to the Master in Digital Games Development.
 - Added `SETUP_WINDOWS.md`.
+- `.vscode/settings.json` makes VS Code build with latexmk and `.latexmkrc`, and the `% !TEX program` line in `ULOMain.tex` is switched off, so `minted` gets `--shell-escape`. `.latexmkrc` also sets `TEXMF_OUTPUT_DIRECTORY` on Windows for MiKTeX.
 - The GitHub Actions workflow only builds the PDF (no GitHub Pages publishing), so it also works in a private repository. After every push, the PDF can be downloaded from the run's page in the **Actions** tab (artifact `ULOMain-pdf`).
 
 Everything else is the original template, which is released under the LPPL 1.3c. All credit for the template goes to its authors, listed below.

@@ -11,12 +11,19 @@
         {
             "name": "latexmk_rc",
             "command": "latexmk",
-            "args": ["%DOC%"],
+            "args": ["%DOCFILE%"],
             "env": {}
         }
     ],
     "latex-workshop.latex.recipe.default": "first",
     // ULOMain.tex has a "% !TEX program = lualatex" line (for Prism). Without this,
     // LaTeX Workshop follows that line and runs lualatex directly, without --shell-escape.
-    "latex-workshop.latex.build.forceRecipeUsage": true
+    "latex-workshop.latex.build.forceRecipeUsage": true,
+    // Keep the log when a build fails, instead of deleting it and retrying.
+    "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
+    // Build only when you ask (Ctrl+Alt+B). Automatic builds on save could start while a
+    // build is running, which stops the first one half-way and leaves latexmk stuck.
+    "latex-workshop.latex.autoBuild.run": "never",
+    // LaTeX Workshop adds --max-print-line=10000 by default, which MiKTeX's lualatex rejects.
+    "latex-workshop.latex.option.maxPrintLine.enabled": false
 }

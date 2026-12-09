@@ -42,3 +42,6 @@ The template's own user guide and LaTeX tutorial are in `Chapters/Guide/`. To re
 - **minted / Pygments errors**: run `pip install pygments` and check that `python` works in a new terminal.
 - **A package is missing**: open the MiKTeX Console, check for updates, and make sure missing packages are installed automatically.
 - **It worked before and now fails**: delete the `.aux` folder and build again.
+- **"Nothing to do" but the PDF is old, or "gave an error in previous invocation"**: an earlier build failed or was stopped half-way. Delete the `.aux` folder and build again.
+- **Building from the terminal always works the same way**: open a terminal in this folder and run `latexmk ULOMain.tex`.
+- The folder's `.vscode/settings.json` already handles three VS Code quirks: it forces the latexmk recipe, it turns off automatic builds on save (build with Ctrl+Alt+B), and it removes the `--max-print-line` option, which MiKTeX rejects. Keep that file.

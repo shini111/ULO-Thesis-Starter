@@ -41,6 +41,10 @@ $aux_dir = '.aux';
 # TEXMF_OUTPUT_DIRECTORY to find them (see the minted documentation).
 $ENV{'TEXMF_OUTPUT_DIRECTORY'} = $aux_dir if $^O eq 'MSWin32';
 
+# VS Code's LaTeX Workshop sets max_print_line, which makes latexmk add
+# --max-print-line to the engine. MiKTeX does not accept that option.
+delete $ENV{'max_print_line'};
+
 add_cus_dep('glo', 'gls', 0, 'run_makeglossaries');
 add_cus_dep('acn', 'acr', 0, 'run_makeglossaries');
 
