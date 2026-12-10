@@ -1,3 +1,6 @@
+# Ensuring consistent line endings for text files.
+* text=auto
+
 # LaTeX source files.
 *.tex text
 *.sty text
@@ -38,6 +41,3 @@
 *.gz binary
 *.rar binary
 *.7z binary
-
-# Ensuring consistent line endings for text files.
-* text=auto
